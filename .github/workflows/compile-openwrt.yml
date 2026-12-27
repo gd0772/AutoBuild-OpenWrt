@@ -1,6 +1,15 @@
 name: 编译 OpenWrt 固件
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: build target
+        required: true
+        default: Lede_NX30Pro
+        type: choice
+        options:
+          - Lede_NX30Pro
+          - Lede_source
   push:
     branches:
       - main
@@ -28,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [Lede_source]
+        target: ["${{ inputs.target || 'Lede_source' }}"]
 
         # [Lede_source,Lienol_source,Mortal_source,Tianling_source,openwrt_amlogic]
 
